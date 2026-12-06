@@ -10,13 +10,16 @@ Start the supporting services in Docker:
 docker compose up -d database mail telemetry
 ```
 
-Create a virtual environment and install the app dependencies. In Git Bash on Windows:
+For a new developer, install the Python dependencies and start the Docker support services:
 
 ```bash
-python -m venv .venv
-source .venv/Scripts/activate
-pip install -r app/requirements.txt
-python -m flask --app app.app run --debug --host 127.0.0.1 --port 8000
+bash install.sh
+```
+
+Then start Flask locally:
+
+```bash
+bash run.sh
 ```
 
 The app connects to the Docker services through their published localhost ports. Open:
@@ -27,6 +30,16 @@ The app connects to the Docker services through their published localhost ports.
 - OpenTelemetry receiver: `localhost:4318`
 
 Submit a message. It is saved in PostgreSQL, sent to Mailpit, and logged by the collector. Stop the app with `Ctrl+C`; stop the Docker services with `docker compose down`.
+
+## Develop in the VS Code Dev Container
+
+Open this folder in VS Code and choose **Dev Containers: Reopen in Container**. The container installs the Python dependencies and starts PostgreSQL, Mailpit, and the telemetry collector. In the integrated terminal, run:
+
+```bash
+bash run.sh
+```
+
+The app and Mailpit ports are forwarded automatically.
 
 ## Run the app in Docker instead
 

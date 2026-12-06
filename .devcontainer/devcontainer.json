@@ -1,0 +1,36 @@
+{
+  "name": "Docker demo",
+  "dockerComposeFile": [
+    "../compose.yaml",
+    "compose.yaml"
+  ],
+  "service": "dev",
+  "runServices": [
+    "dev",
+    "database",
+    "mail",
+    "telemetry"
+  ],
+  "workspaceFolder": "/workspaces/Code",
+  "shutdownAction": "stopCompose",
+  "forwardPorts": [
+    8000,
+    8025
+  ],
+  "portsAttributes": {
+    "8000": {
+      "label": "Web app"
+    },
+    "8025": {
+      "label": "Mailpit"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ]
+    }
+  }
+}
