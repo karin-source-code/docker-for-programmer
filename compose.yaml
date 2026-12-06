@@ -1,0 +1,56 @@
+services:
+  web:
+    profiles: ["containerized-app"]
+    build: ./app
+    command: ["flask", "--app", "app", "run", "--host=0.0.0.0", "--port=8000", "--debug"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-demo}:${POSTGRES_PASSWORD:-demo}@database:5432/${POSTGRES_DB:-demo}
+      MAIL_HOST: mail:1025
+      OTEL_EXPORTER_OTLP_LOGS_ENDPOINT: http://telemetry:4318/v1/logs
+    depends_on:
+      database:
+        condition: service_healthy
+      mail:
+        condition: service_started
+      telemetry:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  database:
+    build: ./database
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-demo}
+      POSTGRES_USER: ${POSTGRES_USER:-demo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-demo}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-demo} -d ${POSTGRES_DB:-demo}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mail:
+    build: ./mail
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  telemetry:
+    build: ./telemetry
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+
+volumes:
+  postgres-data:
