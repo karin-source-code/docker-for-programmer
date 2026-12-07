@@ -1,9 +1,6 @@
 {
   "name": "Docker demo",
-  "dockerComposeFile": [
-    "../compose.yaml",
-    "compose.yaml"
-  ],
+  "dockerComposeFile": "../compose.yaml",
   "service": "dev",
   "runServices": [
     "dev",
