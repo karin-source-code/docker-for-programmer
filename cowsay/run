@@ -1,4 +1,0 @@
-docker build -t cowsay .
-docker run --rm cowsay hello world
-
-docker run --rm --entrypoint "./rovarsprak.sh" cowsay "hello world"

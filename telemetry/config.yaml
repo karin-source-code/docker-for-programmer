@@ -9,11 +9,22 @@ receivers:
 exporters:
   debug:
     verbosity: detailed
-  otlphttp/aspire:
-    endpoint: http://telemetry-dashboard:18890
+
+  otlp/aspire:
+    endpoint: telemetry-dashboard:18889
+    tls:
+      insecure: true
 
 service:
   pipelines:
     logs:
       receivers: [otlp]
-      exporters: [debug, otlphttp/aspire]
+      exporters: [debug, otlp/aspire]
+
+    traces:
+      receivers: [otlp]
+      exporters: [debug, otlp/aspire]
+
+    metrics:
+      receivers: [otlp]
+      exporters: [debug, otlp/aspire]
