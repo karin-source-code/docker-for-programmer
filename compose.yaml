@@ -61,13 +61,12 @@ services:
       timeout: 3s
       retries: 10
 
-  pgadmin:
-    image: dpage/pgadmin4
+  adminer:
+    image: adminer:6
     environment:
-      PGADMIN_DEFAULT_EMAIL: demo@example.com
-      PGADMIN_DEFAULT_PASSWORD: demo
+      ADMINER_DEFAULT_SERVER: database
     ports:
-      - "127.0.0.1:8080:80"
+      - "127.0.0.1:8080:8080"
     depends_on:
       database:
         condition: service_healthy

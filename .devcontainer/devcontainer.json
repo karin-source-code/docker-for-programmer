@@ -5,7 +5,7 @@
   "runServices": [
     "dev",
     "database",
-    "pgadmin",
+    "adminer",
     "mail",
     "telemetry",
     "telemetry-dashboard"
@@ -26,7 +26,7 @@
       "label": "Mailpit"
     },
     "8080": {
-      "label": "pgAdmin"
+      "label": "Adminer"
     },
     "18888": {
       "label": "Telemetry dashboard"

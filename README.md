@@ -7,7 +7,7 @@ This project demonstrates a Python web app using services run with Docker: Postg
 Start the supporting services in Docker:
 
 ```bash
-docker compose up -d database pgadmin mail telemetry
+docker compose up -d database adminer mail telemetry
 ```
 
 For a new developer, install the Python dependencies and start the Docker support services:
@@ -26,7 +26,7 @@ The app connects to the Docker services through their published localhost ports.
 
 - Web app: <http://localhost:8000>
 - Mailpit inbox: <http://localhost:8025>
-- pgAdmin: <http://localhost:8080> (login: `demo@example.com` / `demo`; register a server with host `database`, database `demo`, username `demo`, and password `demo`)
+- Adminer database tool: <http://localhost:8080> (system: PostgreSQL; server: `database`; database/user/password: `demo`)
 - Telemetry dashboard: <http://localhost:18888> (local demo access; no login)
 - PostgreSQL: `localhost:5432` (default database/user/password: `demo`)
 - OpenTelemetry receiver: `localhost:4318` (HTTP) or `localhost:4317` (gRPC)
@@ -64,7 +64,7 @@ app/          Flask application image and source
 database/     PostgreSQL image and initialization SQL
 mail/         Mailpit image
 telemetry/    OpenTelemetry Collector image and config
-compose.yaml  Runs the services, including pgAdmin and Aspire Dashboard
+compose.yaml  Runs the services, including Adminer and Aspire Dashboard
 ```
 
 Run `docker compose down -v` to also delete the demo database volume. The default credentials are for local demonstration only.
