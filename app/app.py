@@ -4,7 +4,7 @@ from email.message import EmailMessage
 
 import psycopg
 from flask import Flask, redirect, render_template_string, request, url_for
-from opentelemetry._logs import SeverityNumber
+from opentelemetry._logs import LogRecord, SeverityNumber
 from opentelemetry.exporter.otlp.proto.http._log_exporter import OTLPLogExporter
 from opentelemetry.sdk._logs import LoggerProvider
 from opentelemetry.sdk._logs.export import SimpleLogRecordProcessor
@@ -119,9 +119,11 @@ def submit():
         app.logger.warning("Mail notification failed: %s", error)
 
     telemetry_logger.emit(
-        severity_number=SeverityNumber.INFO,
-        body="Message submitted",
-        attributes={"message.id": message_id, "mail.sent": email_sent},
+        LogRecord(
+            severity_number=SeverityNumber.INFO,
+            body="Message submitted",
+            attributes={"message.id": message_id, "mail.sent": email_sent},
+        )
     )
     notice = "Message saved and email sent to Mailpit." if email_sent else "Message saved; Mailpit could not be reached."
     return redirect(url_for("home", notice=notice))
