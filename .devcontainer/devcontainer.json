@@ -8,6 +8,7 @@
   "runServices": [
     "dev",
     "database",
+    "adminer",
     "mail",
     "telemetry"
   ],
@@ -15,7 +16,8 @@
   "shutdownAction": "stopCompose",
   "forwardPorts": [
     8000,
-    8025
+    8025,
+    8080
   ],
   "portsAttributes": {
     "8000": {
@@ -23,6 +25,9 @@
     },
     "8025": {
       "label": "Mailpit"
+    },
+    "8080": {
+      "label": "Adminer"
     }
   },
   "customizations": {

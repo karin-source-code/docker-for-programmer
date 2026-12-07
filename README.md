@@ -7,7 +7,7 @@ This project demonstrates a Python web app using services run with Docker: Postg
 Start the supporting services in Docker:
 
 ```bash
-docker compose up -d database mail telemetry
+docker compose up -d database adminer mail telemetry
 ```
 
 For a new developer, install the Python dependencies and start the Docker support services:
@@ -26,12 +26,19 @@ The app connects to the Docker services through their published localhost ports.
 
 - Web app: <http://localhost:8000>
 - Mailpit inbox: <http://localhost:8025>
+- Adminer database tool: <http://localhost:8080> (system: PostgreSQL; server: `database`; database/user/password: `demo`)
 - PostgreSQL: `localhost:5432` (default database/user/password: `demo`)
 - OpenTelemetry receiver: `localhost:4318`
 
 Submit a message. It is saved in PostgreSQL, sent to Mailpit, and logged by the collector. Stop the app with `Ctrl+C`; stop the Docker services with `docker compose down`.
 
 ## Develop in the VS Code Dev Container
+
+Install the Dev Containers extension in Windows VS Code from a Windows terminal (not the WSL terminal):
+
+```bash
+code --install-extension ms-vscode-remote.remote-containers
+```
 
 Open this folder in VS Code and choose **Dev Containers: Reopen in Container**. The container installs the Python dependencies and starts PostgreSQL, Mailpit, and the telemetry collector. In the integrated terminal, run:
 
@@ -56,7 +63,7 @@ app/          Flask application image and source
 database/     PostgreSQL image and initialization SQL
 mail/         Mailpit image
 telemetry/    OpenTelemetry Collector image and config
-compose.yaml  Runs the services together
+compose.yaml  Runs the services, including Adminer
 ```
 
 Run `docker compose down -v` to also delete the demo database volume. The default credentials are for local demonstration only.
