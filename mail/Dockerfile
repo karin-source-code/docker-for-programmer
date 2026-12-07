@@ -1,1 +1,1 @@
-FROM axllent/mailpit:latest
+FROM dockage/mailcatcher:latest
